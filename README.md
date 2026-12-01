@@ -22,14 +22,14 @@
 
 ## The project in one sentence
 
-SignalWatch watched [Hacker News](https://news.ycombinator.com/), filters stories against tracked topics, uses an LLM to analyze the relevant ones with **strict, schema-constrained output**, stores everything in Postgres, and pushes high-signal alerts to **Telegram** and **Discord** — each channel delivered independently through an authenticated n8n webhook.
+SignalWatch watched [Hacker News](https://news.ycombinator.com/), filtered stories against tracked topics, used an LLM to analyze the relevant ones with **strict, schema-constrained output**, stored everything in Postgres, and pushed high-signal alerts to **Telegram** and **Discord** — each channel delivered independently through an authenticated n8n webhook.
 
 |  |  |
 |---|---|
 | **Status** | Built and run July–September 2026: 504 scheduled runs, 150 successful Telegram/Discord deliveries before the n8n host went offline. Paused since September 2026; code and dashboard stay public. |
 | **Role** | Product Engineer — architecture, implementation, deployment |
 | **Shape** | Scheduled worker (GitHub Actions) + read-only Next.js dashboard |
-| **Dashboard** | [Open the live dashboard](https://signalwatch-one.vercel.app) |
+| **Dashboard** | Paused together with the pipeline; the screenshot above is from the July 2026 run |
 | **What it proves** | API ingestion → bounded LLM cost → typed AI output → durable audit log → idempotent multi-channel delivery |
 
 This was not a demo toy. It ran as a scheduled pipeline for nine weeks, with a deterministic pre-filter that keeps LLM spend predictable, strict typed AI output re-validated before it's trusted, an idempotent Postgres log, and independent per-channel delivery — production concerns, not a screenshot.
